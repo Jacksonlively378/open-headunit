@@ -9,12 +9,11 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - name: Build Lite Debug APK
+      - name: Build Debug APK
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleLiteDebug
+          ./gradlew :app:assembleDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: open-headunit-lite
-          path: app/build/outputs/apk/lite/debug/*.apk
-          
+          name: open-headunit-apk
+          path: app/build/outputs/apk/**/*.apk
